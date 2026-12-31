@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>nessemundouu</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ========== PÁGINA PRINCIPAL ========== */
+    #home {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 20px;
+      min-height: 100vh;
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 420px;
+      padding: 48px 0 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .visitas {
+      font-size: 15px;
+      color: #a0a0a0;
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+
+    /* Botão Me Seguir - maior + brilho rosa/azul/branco */
+    .follow-btn {
+      background: #111;
+      border: 1.5px solid transparent;
+      border-radius: 24px;
+      padding: 11px 18px;
+      font-size: 14px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+      background-clip: padding-box;
+      box-shadow: 
+        0 0 8px #ff2d55,
+        0 0 16px #00f2ea,
+        0 0 24px rgba(255, 255, 255, 0.35);
+      animation: glowPulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 
+          0 0 8px #ff2d55,
+          0 0 16px #00f2ea,
+          0 0 24px rgba(255, 255, 255, 0.3);
+      }
+      50% {
+        box-shadow: 
+          0 0 12px #ff2d55,
+          0 0 22px #00f2ea,
+          0 0 32px rgba(255, 255, 255, 0.5);
+      }
+    }
+
+    .follow-btn:active {
+      transform: scale(0.96);
+    }
+
+    .follow-btn.following {
+      background: #0a0a0a;
+      color: #aaa;
+      box-shadow: 
+        0 0 6px #555,
+        0 0 12px #333;
+      animation: none;
+    }
+
+    .tiktok-icon {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .menu-list {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 30px;
+    }
+
+    .item {
+      background: #0a0a0a;
+      border: 1px solid #2a2a2a;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .item:active {
+      background: #1a1a1a;
+      transform: scale(0.98);
+    }
+
+    .item-name {
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .item-count {
+      font-size: 15px;
+      color: #a0a0a0;
+    }
+
+    /* Rodapé */
+    .footer {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      padding: 20px 0 40px;
+      font-size: 13px;
+      color: #555;
+      letter-spacing: 0.3px;
+    }
+
+    /* ========== PÁGINA DE VÍDEOS ========== */
+    #videos-page {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 0 20px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .videos-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 48px 0 24px;
+    }
+
+    .back-btn {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      color: #fff;
+      transition: all 0.2s;
+    }
+
+    .back-btn:active {
+      background: #2a2a2a;
+      transform: scale(0.92);
+    }
+
+    .videos-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .videos-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 40px;
+    }
+
+    .video-card {
+      background: #0a0a0a;
+      border: 1px solid #2a2a2a;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .video-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-size: 14px;
+      position: relative;
+    }
+
+    .video-placeholder::after {
+      content: "▶";
+      position: absolute;
+      font-size: 32px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .video-info {
+      padding: 14px 16px;
+      font-size: 15px;
+      color: #ccc;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1c1c1e;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 100;
+      border: 1px solid #333;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== PÁGINA PRINCIPAL ========== -->
+  <div id="home">
+    <div class="top-bar">
+      <div class="visitas" id="visitas">0 visitas</div>
+      <button class="follow-btn" id="followBtn">
+        me seguir nessemundouu
+        <!-- Ícone do TikTok -->
+        <svg class="tiktok-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.88 2.89 2.89 0 0 1-2.88-2.88 2.89 2.89 0 0 1 2.88-2.88c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.18 8.18 0 0 0 4.76 1.52V6.84a4.84 4.84 0 0 1-1.35-.15z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="menu-list">
+      <div class="item" data-name="Gêmeos" data-videos="3">
+        <span class="item-name">Gêmeos</span>
+        <span class="item-count">3 vídeos</span>
+      </div>
+
+      <div class="item" data-name="Zago" data-videos="2">
+        <span class="item-name">Zago</span>
+        <span class="item-count">2 vídeos</span>
+      </div>
+
+      <div class="item" data-name="Cascavel" data-videos="1">
+        <span class="item-name">Cascavel</span>
+        <span class="item-count">1 vídeo</span>
+      </div>
+
+      <div class="item" data-name="Nikolas" data-videos="1">
+        <span class="item-name">Nikolas</span>
+        <span class="item-count">1 vídeo</span>
+      </div>
+
+      <div class="item" data-name="Boca de 09" data-videos="1">
+        <span class="item-name">Boca de 09</span>
+        <span class="item-count">1 vídeo</span>
+      </div>
+
+      <div class="item" data-name="Paqueta" data-videos="1">
+        <span class="item-name">Paqueta</span>
+        <span class="item-count">1 vídeo</span>
+      </div>
+
+      <div class="item" data-name="17v2" data-videos="1">
+        <span class="item-name">17v2</span>
+        <span class="item-count">1 vídeo</span>
+      </div>
+
+      <div class="item" data-name="Bernardo Cacella" data-videos="1">
+        <span class="item-name">Bernardo Cacella</span>
+        <span class="item-count">1 vídeo</span>
+      </div>
+
+      <div class="item" data-name="Yuri Meireles" data-videos="video1.mp4">
+        <span class="item-name">Yuri Meireles</span>
+        <span class="item-count">1 vídeo</span>
+      </div>
+
+      <div class="item" data-name="Canguru" data-videos="1">
+        <span class="item-name">Canguru</span>
+        <span class="item-count">1 vídeo</span>
+      </div>
+
+      <div class="item" data-name="Pimentel" data-videos="1">
+        <span class="item-name">Pimentel</span>
+        <span class="item-count">1 vídeo</span>
+      </div>
+
+      <div class="item" data-name="Surfista" data-videos="1">
+        <span class="item-name">Surfista</span>
+        <span class="item-count">1 vídeo</span>
+      </div>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="footer">
+      página criada com Grok, aproveite.
+    </div>
+  </div>
+
+  <!-- ========== PÁGINA DE VÍDEOS ========== -->
+  <div id="videos-page">
+    <div class="videos-header">
+      <button class="back-btn" id="backBtn">←</button>
+      <div class="videos-title" id="videosTitle">Gêmeos</div>
+    </div>
+
+    <div class="videos-grid" id="videosGrid">
+      <!-- Os vídeos vão aparecer aqui -->
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ===== Contador de visitas =====
+    function atualizarVisitas() {
+      let visitas = localStorage.getItem('totalVisitas');
+      if (!visitas) {
+        visitas = 2397480;
+      } else {
+        visitas = parseInt(visitas) + 1;
+      }
+      localStorage.setItem('totalVisitas', visitas);
+      const formatado = visitas.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      document.getElementById('visitas').textContent = formatado + ' visitas';
+    }
+    atualizarVisitas();
+
+    // ===== Botão Me Seguir =====
+    const followBtn = document.getElementById('followBtn');
+    let following = localStorage.getItem('seguindo') === 'true';
+
+    if (following) {
+      followBtn.innerHTML = `seguindo nessemundouu
+        <svg class="tiktok-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.88 2.89 2.89 0 0 1-2.88-2.88 2.89 2.89 0 0 1 2.88-2.88c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.18 8.18 0 0 0 4.76 1.52V6.84a4.84 4.84 0 0 1-1.35-.15z"/>
+        </svg>`;
+      followBtn.classList.add('following');
+    }
+
+    followBtn.addEventListener('click', () => {
+      following = !following;
+      localStorage.setItem('seguindo', following);
+
+      if (following) {
+        followBtn.innerHTML = `seguindo nessemundouu
+          <svg class="tiktok-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.88 2.89 2.89 0 0 1-2.88-2.88 2.89 2.89 0 0 1 2.88-2.88c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.18 8.18 0 0 0 4.76 1.52V6.84a4.84 4.84 0 0 1-1.35-.15z"/>
+          </svg>`;
+        followBtn.classList.add('following');
+        showToast('Você está seguindo nessemundouu');
+      } else {
+        followBtn.innerHTML = `me seguir nessemundouu
+          <svg class="tiktok-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.88 2.89 2.89 0 0 1-2.88-2.88 2.89 2.89 0 0 1 2.88-2.88c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.18 8.18 0 0 0 4.76 1.52V6.84a4.84 4.84 0 0 1-1.35-.15z"/>
+          </svg>`;
+        followBtn.classList.remove('following');
+        showToast('Deixou de seguir');
+      }
+    });
+
+    // ===== Abrir página de vídeos =====
+    const home = document.getElementById('home');
+    const videosPage = document.getElementById('videos-page');
+    const videosTitle = document.getElementById('videosTitle');
+    const videosGrid = document.getElementById('videosGrid');
+    const backBtn = document.getElementById('backBtn');
+
+    document.querySelectorAll('.item').forEach(item => {
+      item.addEventListener('click', () => {
+        const nome = item.dataset.name;
+        const qtd = parseInt(item.dataset.videos);
+
+        videosTitle.textContent = nome;
+        videosGrid.innerHTML = '';
+
+        for (let i = 1; i <= qtd; i++) {
+          const card = document.createElement('div');
+          card.className = 'video-card';
+          card.innerHTML = `
+            <div class="video-placeholder"></div>
+            <div class="video-info">${nome} • Vídeo ${i}</div>
+          `;
+
+          card.addEventListener('click', () => {
+            showToast(`Abrindo vídeo ${i} de ${nome}`);
+          });
+
+          videosGrid.appendChild(card);
+        }
+
+        home.style.display = 'none';
+        videosPage.style.display = 'flex';
+        window.scrollTo(0, 0);
+      });
+    });
+
+    // ===== Voltar =====
+    backBtn.addEventListener('click', () => {
+      videosPage.style.display = 'none';
+      home.style.display = 'flex';
+    });
+
+    // ===== Toast =====
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+  </script>
+</body>
+</html>
