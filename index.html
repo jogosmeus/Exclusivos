@@ -1,273 +1,178 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exclusivos</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #000;
-      color: #fff;
-      font-family: Arial, Helvetica, sans-serif;
-      min-height: 100vh;
-      padding: 20px;
-    }
-
-    h1 {
-      text-align: center;
-      margin-bottom: 30px;
-      font-size: 2.4rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-    }
-
-    .red {
-      color: #ff0000;
-    }
-
-    .white {
-      color: #ffffff;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
-      max-width: 1100px;
-      margin: 0 auto 40px;
-    }
-
-    .option {
-      background: #111;
-      border: 2px solid #333;
-      border-radius: 16px;
-      padding: 18px 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-size: 1.05rem;
-      font-weight: 500;
-    }
-
-    .option:hover {
-      background: #1a1a1a;
-      border-color: #555;
-      transform: translateY(-2px);
-    }
-
-    .option.active {
-      border-color: #fff;
-      background: #222;
-    }
-
-    .panel {
-      max-width: 800px;
-      margin: 0 auto;
-      background: #111;
-      border: 2px solid #333;
-      border-radius: 16px;
-      padding: 24px;
-      display: none;
-    }
-
-    .panel.visible {
-      display: block;
-    }
-
-    .panel h2 {
-      margin-bottom: 20px;
-      font-size: 1.4rem;
-      text-align: center;
-    }
-
-    .videos-container {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .videos-container video {
-      width: 100%;
-      max-height: 450px;
-      border-radius: 12px;
-      background: #000;
-    }
-
-    .empty {
-      color: #666;
-      text-align: center;
-      padding: 40px 0;
-      font-size: 1.1rem;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusivos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #000000;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 50px;
+        }
+        .vermelho {
+            color: #ff0000;
+        }
+        .branco {
+            color: #ffffff;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .opcao {
+            background-color: #0c0c0c;
+            border: 2px solid #222;
+            border-radius: 12px;
+            padding: 22px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        .opcao::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ff0000 50%, #ffffff 50%);
+        }
+        .opcao:hover {
+            border-color: #444;
+        }
+        .opcao h2 {
+            color: #ffffff;
+            font-size: 22px;
+            text-align: left;
+        }
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .caixa-video {
+            max-width: 900px;
+            width: 100%;
+        }
+        video {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .fechar {
+            color: white;
+            font-size: 40px;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
+    <h1><span class="vermelho">Exclu</span><span class="branco">sivos</span></h1>
 
-  <h1>
-    <span class="red">E</span><span class="red">X</span><span class="red">C</span><span class="red">L</span><span class="red">U</span><span class="white">S</span><span class="white">I</span><span class="white">V</span><span class="white">O</span><span class="white">S</span>
-  </h1>
+    <div class="container">
 
-  <div class="grid" id="options">
-    <div class="option" data-name="Gemeos">Gêmeos</div>
-    <div class="option" data-name="Zago">Zago</div>
-    <div class="option" data-name="Canguru">Canguru</div>
-    <div class="option" data-name="Surfista">Surfista</div>
-    <div class="option" data-name="Nikolas">Nikolas</div>
-    <div class="option" data-name="AssestaPaqueta">Assesta Paqueta</div>
-    <div class="option" data-name="Pimentel">Pimentel</div>
-    <div class="option" data-name="YuriMeireles">Yuri Meireles</div>
-    <div class="option" data-name="BernardoCacela">Bernardo Cacela</div>
-    <div class="option" data-name="17v2">17v2</div>
-    <div class="option" data-name="BocaDe09">Boca de 09</div>
-    <div class="option" data-name="Cascavel">Cascavel</div>
-  </div>
+        <div class="opcao" onclick="abrirVideo('Video11.mov')">
+            <h2>Gêmeos</h2>
+        </div>
 
-  <!-- ==================== PAINÉIS DE VÍDEOS ==================== -->
+        <div class="opcao" onclick="abrirVideo('video14.MP4')">
+            <h2>Zago</h2>
+        </div>
 
-  <div class="panel" id="Gemeos">
-    <h2>Gêmeos</h2>
-    <div class="videos-container">
-      <div class="empty"><video controls width="100%">
-    <source src="Video11.mov" type="video/mov">
-    O seu navegador não suporta a reprodução desse vídeo.
-</video></div>
+        <div class="opcao" onclick="abrirVideo('Video15.MP4')">
+            <h2>Canguru</h2>
+        </div>
+
+        <div class="opcao" onclick="abrirVideo('Video5.MP4')">
+            <h2>Pimentel</h2>
+        </div>
+
+        <div class="opcao" onclick="abrirVideo('Video3.MP4')">
+            <h2>Surfista</h2>
+        </div>
+
+        <div class="opcao" onclick="abrirVideo('Video4.MP4')">
+            <h2>Boca de 09</h2>
+        </div>
+
+        <div class="opcao" onclick="abrirVideo('Video6.MP4')">
+            <h2>Cascavel</h2>
+        </div>
+
+        <div class="opcao" onclick="abrirVideo('Video8.MP4')">
+            <h2>Nikolas</h2>
+        </div>
+
+        <div class="opcao" onclick="abrirVideo('Video9.MP4')">
+            <h2>Paqueta</h2>
+        </div>
+
+        <div class="opcao" onclick="abrirVideo('Video1.MP4')">
+            <h2>Yuri Meireles</h2>
+        </div>
+
+        <div class="opcao" onclick="abrirVideo('Video2.MP4')">
+            <h2>Bernardo</h2>
+        </div>
+
+        <div class="opcao" onclick="abrirVideo('video16.MP4')">
+            <h2>1v1 amigos</h2>
+        </div>
+
+        <div class="opcao" onclick="abrirVideo('Video7.MP4')">
+            <h2>17v2</h2>
+        </div>
+
     </div>
-  </div>
 
-  <div class="panel" id="Zago">
-    <h2>Zago</h2>
-    <div class="videos-container">
-      <div class="empty"><video controls width="100%">
-    <source src="Video14.MP4" type="video/mp4">
-    O seu navegador não suporta a reprodução desse vídeo.
-</video><div>
+    <div class="video-modal" id="modal">
+        <span class="fechar" onclick="fecharVideo()">&times;</span>
+        <div class="caixa-video">
+            <video id="meuVideo" controls>
+                <source id="fonteVideo" src="" type="video/mp4">
+                Seu navegador não suporta vídeo!
+            </video>
+        </div>
     </div>
-  </div>
 
-  <div class="panel" id="Canguru">
-    <h2>Canguru</h2>
-    <div class="videos-container">
-      <div class="empty"><video controls width="100%">
-    <source src="Video15.MP4" type="video/mp4">
-    O seu navegador não suporta a reprodução desse vídeo.
-</video></div>
-    </div>
-  </div>
-
-  <div class="panel" id="Surfista">
-    <h2>Surfista</h2>
-    <div class="videos-container">
-      <div class="empty"><video controls width="100%">
-    <source src="Video3.MP4" type="video/mp4">
-    O seu navegador não suporta a reprodução desse vídeo.
-</video></div>
-    </div>
-  </div>
-
-  <div class="panel" id="Nikolas">
-    <h2>Nikolas</h2>
-    <div class="videos-container">
-      <div class="empty"><video controls width="100%">
-    <source src="Video8.MP4" type="video/mp4">
-    O seu navegador não suporta a reprodução desse vídeo.
-</video></div>
-    </div>
-  </div>
-
-  <div class="panel" id="AssestaPaqueta">
-    <h2>Paqueta</h2>
-    <div class="videos-container">
-      <div class="empty"><video controls width="100%">
-    <source src="Video9.MP4" type="video/mp4">
-    O seu navegador não suporta a reprodução desse vídeo.
-</video></div>
-    </div>
-  </div>
-
-  <div class="panel" id="Pimentel">
-    <h2>Pimentel</h2>
-    <div class="videos-container">
-      <div class="empty"><video controls width="100%">
-    <source src="Video5.MP4" type="video/mp4">
-    O seu navegador não suporta a reprodução desse vídeo.
-</video></div>
-    </div>
-  </div>
-
-  <div class="panel" id="YuriMeireles">
-    <h2>Yuri Meireles</h2>
-    <div class="videos-container">
-      <div class="empty"><video controls width="100%">
-    <source src="Video1.MP4" type="video/mp4">
-    O seu navegador não suporta a reprodução desse vídeo.
-</video></div>
-    </div>
-  </div>
-
-  <div class="panel" id="BernardoCacela">
-    <h2>Bernardo Cacela</h2>
-    <div class="videos-container">
-      <div class="empty"><video controls width="100%">
-    <source src="Video2.MP4" type="video/mp4">
-    O seu navegador não suporta a reprodução desse vídeo.
-</video></div>
-    </div>
-  </div>
-
-  <div class="panel" id="17v2">
-    <h2>17v2</h2>
-    <div class="videos-container">
-      <div class="empty"><video controls width="100%">
-    <source src="Video7.mp4" type="video/mp4">
-    O seu navegador não suporta a reprodução desse vídeo.
-</video></div>
-    </div>
-  </div>
-
-  <div class="panel" id="BocaDe09">
-    <h2>Boca de 09</h2>
-    <div class="Video4.MP4">
-      <div class="empty"><video controls width="100%">
-    <source src="Video4.MP4" type="video/mp4">
-    O seu navegador não suporta a reprodução desse vídeo.
-</video></div>
-    </div>
-  </div>
-
-  <div class="panel" id="Cascavel">
-    <h2>Cascavel</h2>
-    <div class="videos-container">
-      <div class="Video6.MP4"><video controls width="100%">
-    <source src="Video6.MP4" type="video/mp4">
-    O seu navegador não suporta a reprodução desse vídeo.
-</video></div>
-    </div>
-  </div>
-
-  <script>
-    const options = document.querySelectorAll('.option');
-    const panels = document.querySelectorAll('.panel');
-
-    options.forEach(opt => {
-      opt.addEventListener('click', () => {
-        options.forEach(o => o.classList.remove('active'));
-        opt.classList.add('active');
-
-        panels.forEach(p => p.classList.remove('visible'));
-
-        const name = opt.dataset.name;
-        const panel = document.getElementById(name);
-        if (panel) {
-          panel.classList.add('visible');
+    <script>
+        function abrirVideo(link) {
+            const modal = document.getElementById('modal');
+            const video = document.getElementById('meuVideo');
+            const fonte = document.getElementById('fonteVideo');
+            fonte.src = link;
+            video.load();
+            modal.style.display = 'flex';
         }
-      });
-    });
-  </script>
+        function fecharVideo() {
+            const modal = document.getElementById('modal');
+            const video = document.getElementById('meuVideo');
+            modal.style.display = 'none';
+            video.pause();
+        }
+    </script>
 </body>
 </html>
